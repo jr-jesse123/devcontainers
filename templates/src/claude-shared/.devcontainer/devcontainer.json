@@ -1,0 +1,24 @@
+{
+    "name": "Claude Code (shared state with host)",
+    "image": "${templateOption:imageVariant}",
+
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {},
+        "ghcr.io/jr-jesse123/devcontainers/claude-code-shared:1": {}
+    },
+
+    // Mirror the host workspace path inside the container so
+    // ~/.claude/projects keys match and `claude --resume` works on both sides.
+    "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+    "workspaceFolder": "${localWorkspaceFolder}",
+
+    // Share the host's Claude Code state at the same absolute path.
+    "mounts": [
+        "source=${localEnv:HOME}/.claude,target=${localEnv:HOME}/.claude,type=bind"
+    ],
+
+    // Make it visible to non-shell processes too.
+    "remoteEnv": {
+        "CLAUDE_CONFIG_DIR": "${localEnv:HOME}/.claude"
+    }
+}

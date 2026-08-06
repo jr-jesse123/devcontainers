@@ -1,0 +1,22 @@
+{
+    "id": "claude-shared",
+    "version": "1.0.0",
+    "name": "Claude Code (shared state with host)",
+    "description": "Dev container that mirrors the host workspace path and bind-mounts ~/.claude, so Claude Code auth, settings and session history are shared between host and container (`claude --resume` works on both sides). Designed for WSL/Linux hosts.",
+    "documentationURL": "https://github.com/jr-jesse123/devcontainers/tree/main/templates/src/claude-shared",
+    "publisher": "jr-jesse123",
+    "options": {
+        "imageVariant": {
+            "type": "string",
+            "description": "Base image for the dev container.",
+            "proposals": [
+                "mcr.microsoft.com/devcontainers/base:ubuntu",
+                "mcr.microsoft.com/devcontainers/javascript-node:22",
+                "mcr.microsoft.com/devcontainers/python:3.12",
+                "mcr.microsoft.com/devcontainers/dotnet:8.0"
+            ],
+            "default": "mcr.microsoft.com/devcontainers/base:ubuntu"
+        }
+    },
+    "platforms": ["Any"]
+}

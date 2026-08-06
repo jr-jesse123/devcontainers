@@ -1,0 +1,23 @@
+{
+    "id": "claude-code-shared",
+    "version": "1.0.0",
+    "name": "Claude Code (shared state with host)",
+    "description": "Installs the Claude Code CLI and wires CLAUDE_CONFIG_DIR so session history, auth and settings can be shared with the host via a bind mount. Designed for WSL/Linux hosts.",
+    "documentationURL": "https://github.com/jr-jesse123/devcontainers/tree/main/features/src/claude-code-shared",
+    "options": {
+        "installCli": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install the Claude Code CLI via npm. Requires Node.js in the image (e.g. the ghcr.io/devcontainers/features/node feature)."
+        },
+        "configDir": {
+            "type": "string",
+            "default": "",
+            "description": "Fixed value for CLAUDE_CONFIG_DIR. Leave empty to default to $HOME/.claude resolved at shell startup (recommended when the mount target mirrors the host home)."
+        }
+    },
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/devcontainers/features/common-utils"
+    ]
+}
