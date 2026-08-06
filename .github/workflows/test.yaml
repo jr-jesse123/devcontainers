@@ -1,0 +1,29 @@
+name: "Test features"
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        feature: [claude-code-shared]
+        base-image:
+          - mcr.microsoft.com/devcontainers/base:ubuntu
+          - mcr.microsoft.com/devcontainers/javascript-node:22
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Install devcontainer CLI"
+        run: npm install -g @devcontainers/cli
+
+      - name: "Test ${{ matrix.feature }} on ${{ matrix.base-image }}"
+        working-directory: ./features
+        run: |
+          devcontainer features test \
+            --features ${{ matrix.feature }} \
+            --base-image ${{ matrix.base-image }} \
+            --skip-scenarios \
+            .
