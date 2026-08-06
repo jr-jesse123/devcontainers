@@ -27,6 +27,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish-templates:
+    # Serialized after publish-features: both jobs run `generate-docs`, which
+    # commits the generated READMEs back to main. In parallel the second push
+    # is rejected as non-fast-forward.
+    needs: publish-features
     runs-on: ubuntu-latest
     permissions:
       contents: write
