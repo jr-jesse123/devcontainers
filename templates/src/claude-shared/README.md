@@ -11,6 +11,15 @@ container — `claude --resume` and history search work on both sides.
 
 **Target flow: WSL / Linux hosts.** Native Windows hosts are out of scope.
 
+> ⚠️ **Use only with trusted containers.** The scaffolded config bind-mounts
+> your `~/.claude` — OAuth token, settings and plaintext transcripts of all
+> your projects — into the container. Never apply this template to projects
+> whose images or contents you don't trust.
+
+To also share login/profile state, user-scope MCP servers and per-project
+trust (`.claude.json`), set `CLAUDE_CONFIG_DIR="$HOME/.claude"` **on the host
+too** — see the feature README below for details and caveats.
+
 ## Apply
 
 ```bash
