@@ -1,6 +1,6 @@
 {
     "id": "claude-shared",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Claude Code (shared state with host)",
     "description": "Dev container that mirrors the host workspace path and bind-mounts ~/.claude, so Claude Code auth, settings and session history are shared between host and container (`claude --resume` works on both sides). Designed for WSL/Linux hosts.",
     "documentationURL": "https://github.com/jr-jesse123/devcontainers/tree/main/templates/src/claude-shared",

@@ -10,6 +10,10 @@ Personal collection of [Dev Container](https://containers.dev) **features** and
 
 **Target flow: WSL / Linux hosts.** See each artifact's README for caveats.
 
+> ⚠️ Both artifacts mount your Claude Code state — OAuth credentials and
+> plaintext session transcripts — into the container. **Use only with trusted
+> containers/images.**
+
 ## Layout
 
 ```

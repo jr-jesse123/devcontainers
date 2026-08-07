@@ -1,8 +1,8 @@
 {
     "id": "claude-code-shared",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Claude Code (shared state with host)",
-    "description": "Installs the Claude Code CLI and wires CLAUDE_CONFIG_DIR so session history, auth and settings can be shared with the host via a bind mount. Designed for WSL/Linux hosts.",
+    "description": "Installs the Claude Code CLI and wires CLAUDE_CONFIG_DIR so session history, auth and settings can be shared with the host via a bind mount. Designed for WSL/Linux hosts. WARNING: use only with trusted containers — the mounted state includes your OAuth credentials and plaintext session transcripts.",
     "documentationURL": "https://github.com/jr-jesse123/devcontainers/tree/main/features/src/claude-code-shared",
     "options": {
         "installCli": {
